@@ -20,20 +20,11 @@ The Splunk provider is available as a package in all Pulumi languages:
 The Splunk provider can interact with the resources supported by Splunk. The provider needs to be configured with the proper credentials before it can be used.
 ## Example Usage
 
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime:
-config:
-    splunk:insecureSkipVerify:
-        value: true
-    splunk:password:
-        value: changeme
-    splunk:url:
-        value: localhost:8089
-    splunk:username:
-        value: admin
-
+```bash
+pulumi config set splunk:url localhost:8089
+pulumi config set splunk:username admin
+pulumi config set --secret splunk:password changeme
+pulumi config set splunk:insecureSkipVerify true
 ```
 ## Configuration Reference
 
